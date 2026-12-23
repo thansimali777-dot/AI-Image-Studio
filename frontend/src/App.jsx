@@ -205,15 +205,15 @@ function App() {
       let response
 
       try {
-        response = await fetch('http://127.0.0.1:8000/edit', {
+        response = await fetch('https://ai-image-studio-backend-vsf2.onrender.com/edit', {
           method: 'POST',
           body: formData,
           signal,
         })
       } catch {
-        throw new Error(
-          'Could not connect to the backend at http://127.0.0.1:8000.',
-        )
+      throw new Error(
+        'Could not connect to the AI Image Studio backend. Please try again.',
+      )
       }
 
       if (!response.ok) {
